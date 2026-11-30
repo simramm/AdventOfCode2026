@@ -1,3 +1,3 @@
 *.in
-Template.py
+Template*.py
 Snippet-Library.py
