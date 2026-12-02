@@ -1,14 +1,22 @@
 with open(__file__[-5:-3]+'.in') as f: data = f.read()
-#with open(__file__[-5:-3]+'-test.in') as f: data = f.read()
-
-lines = data.split("\n")
-
-
-
-lines = [x.split() for x in data.split("\n")]
-
-
-#lines = data.split()
-#lines = list(map(int, data.split('\n')))
-#lines = list(map(int, data.split(',')))
-#lines = [x.split("\n") for x in data.split("\n\n")]
+num,counter,distance = 1,1,0
+for w in data:
+    if w == "r":
+        num = 1
+    elif w == 'o':
+        num = 2
+    elif w == 'y':
+        num = 3
+    elif w == 'g':
+        num = 4
+    elif w == 'b':
+        num = 5
+    elif w == 'v':
+        num = 6
+    if counter >= num:
+        distance += (6-(counter-num))
+    elif counter < num:
+        distance += num-counter
+    counter = num
+print(distance)
+print((len(data)-1)*6-5)
